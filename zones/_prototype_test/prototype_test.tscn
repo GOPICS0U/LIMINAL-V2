@@ -1,0 +1,138 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://systems/interaction/door.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://systems/interaction/pickup_item.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="4"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.025, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.37, 0.4, 1)
+ambient_light_energy = 0.2
+fog_enabled = true
+fog_light_color = Color(0.05, 0.05, 0.06, 1)
+fog_density = 0.02
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_generic"]
+albedo_color = Color(0.55, 0.53, 0.5, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_wall_ns"]
+size = Vector3(8, 2.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_ns"]
+size = Vector3(8, 2.5, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_wall_ew"]
+size = Vector3(0.2, 2.5, 8)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_ew"]
+size = Vector3(0.2, 2.5, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_wall_south_seg"]
+size = Vector3(3.5, 2.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_south_seg"]
+size = Vector3(3.5, 2.5, 0.2)
+
+[node name="PrototypeTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="SunDim" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7, -0.5, 0.5, 0, 0.7, 0.7, -0.7, -0.5, 0.5, 0, 4, 0)
+light_energy = 0.12
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_floor")
+surface_material_override/0 = SubResource("Mat_generic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Shape_floor")
+
+[node name="WallNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth"]
+mesh = SubResource("Mesh_wall_ns")
+surface_material_override/0 = SubResource("Mat_generic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth"]
+shape = SubResource("Shape_wall_ns")
+
+[node name="WallEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.25, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast"]
+mesh = SubResource("Mesh_wall_ew")
+surface_material_override/0 = SubResource("Mat_generic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast"]
+shape = SubResource("Shape_wall_ew")
+
+[node name="WallWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.25, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest"]
+mesh = SubResource("Mesh_wall_ew")
+surface_material_override/0 = SubResource("Mat_generic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest"]
+shape = SubResource("Shape_wall_ew")
+
+[node name="WallSouthLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.25, 4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouthLeft"]
+mesh = SubResource("Mesh_wall_south_seg")
+surface_material_override/0 = SubResource("Mat_generic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouthLeft"]
+shape = SubResource("Shape_wall_south_seg")
+
+[node name="WallSouthRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 1.25, 4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouthRight"]
+mesh = SubResource("Mesh_wall_south_seg")
+surface_material_override/0 = SubResource("Mat_generic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouthRight"]
+shape = SubResource("Shape_wall_south_seg")
+
+[node name="Door" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 4)
+
+[node name="PickupItem" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.0, -2)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -1)
+
+[node name="HUD" parent="." instance=ExtResource("4")]

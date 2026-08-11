@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://by3qvv6nhybtt"]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://systems/interaction/pickup_item.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://systems/missions/mission_trigger_zone.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://systems/missions/mission_step_object.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://systems/missions/extraction_point.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://systems/anomaly/anomaly_crossing.tscn" id="8"]
+
+[sub_resource type="Environment" id="Environment_pool"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.025, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.42, 0.42, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.45, 0.47, 0.48, 1)
+roughness = 0.8
+
+[node name="PoolComplex" type="Node3D" unique_id=681723421]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=547915447]
+environment = SubResource("Environment_pool")
+
+[node name="SunDim" type="DirectionalLight3D" parent="." unique_id=991107862]
+transform = Transform3D(0.7, -0.5, 0.5, 0, 0.7, 0.7, -0.7, -0.5, 0.5, 0, 4, -10)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="FloorSecretZone" type="CSGBox3D" parent="." unique_id=2097139524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.1, -7)
+use_collision = true
+collision_mask = 0
+size = Vector3(14, 0.2, 14)
+material = SubResource("Mat_floor")
+
+[node name="Mission#ReachPoolSectorZone" parent="." unique_id=723441977 instance=ExtResource("4")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -11)
+step_id = "reach_pool_sector"
+
+[node name="Mission#InstallDevice" parent="." unique_id=61744707 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+step_id = "install_device"
+prompt = "Installer le dispositif de relevé"
+
+[node name="Mission#SurveyPoint1" parent="." unique_id=956918105 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -18)
+step_id = "perform_surveys"
+prompt = "Effectuer un relevé"
+
+[node name="Mission#SurveyPoint2" parent="." unique_id=1883334710 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -20)
+step_id = "perform_surveys"
+prompt = "Effectuer un relevé"
+
+[node name="Mission#SurveyPoint3" parent="." unique_id=300696703 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+step_id = "perform_surveys"
+prompt = "Effectuer un relevé"
+
+[node name="Mission#ExtractionPoint" parent="." unique_id=1066649715 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="Mission#ReturnMarker" type="Marker3D" parent="." unique_id=1418558705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="Anomaly#Crossing7" parent="." unique_id=1501757956 instance=ExtResource("8")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -29)
+target_marker = NodePath("../SecretZone/SecretEntryMarker")
+
+[node name="SecretZone#OldExpeditionTrace" parent="." unique_id=1473898748 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1, -4)
+item_name = "Trace : rapport d'expédition (illisible)"
+
+[node name="SecretZone#ReturnCrossing" parent="." unique_id=1914350535 instance=ExtResource("8")]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.5, -2)
+target_marker = NodePath("../../Mission/ReturnMarker")
+
+[node name="Player" parent="." unique_id=1968736405 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.836737)
+
+[node name="HUD" parent="." unique_id=1450371229 instance=ExtResource("3")]
